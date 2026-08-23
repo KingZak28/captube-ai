@@ -4,3 +4,6 @@ dist/
 *.icloud
 .env
 .env.local
+
+# Local secrets — keep real keys out of git
+lib/config.ts
