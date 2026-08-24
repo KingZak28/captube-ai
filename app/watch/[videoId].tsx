@@ -158,15 +158,16 @@ export default function WatchScreen() {
                   return (
                     <Pressable
                       key={`${item.id}-${tokenIndex}`}
-                      onPress={() =>
+                      onPress={() => {
+                        setPlaying(false);
                         setSelected({
                           token,
                           sentence: item.text,
                           above,
                           below,
                           lineId: item.id,
-                        })
-                      }
+                        });
+                      }}
                     >
                       <Text style={[styles.arabic, active && styles.arabicActive]}>{token}</Text>
                     </Pressable>

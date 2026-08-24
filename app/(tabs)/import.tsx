@@ -13,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../lib/auth-context';
 import { useLanguage } from '../../lib/language-context';
+import { useSubscription } from '../../hooks/useSubscription';
 import { apiPost } from '../../lib/api';
 import { supabase } from '../../lib/supabase';
 import { DEMO_YOUTUBE_URL, extractYoutubeId, normalizeCaptions } from '../../lib/youtube';
@@ -28,12 +29,17 @@ export default function ImportScreen() {
   const router = useRouter();
   const { user } = useAuth();
   const { t } = useLanguage();
+  const { isPro } = useSubscription();
   const [url, setUrl] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const importVideo = async (rawUrl: string) => {
     if (!user) return;
+    if (!isPro) {
+      router.replace('/(onboarding)/paywall');
+      return;
+    }
     const videoId = extractYoutubeId(rawUrl);
     if (!videoId) {
       setError('Enter a valid YouTube URL.');
@@ -68,7 +74,10 @@ export default function ImportScreen() {
         }
       }
 
-      const captionsRaw = await apiPost('/api/youtube/captions', { videoId });
+      const captionsRaw = await apiPost('/api/youtube/captions', {
+        videoId,
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+      });
       const captions = normalizeCaptions(captionsRaw);
       if (captions.length === 0) {
         throw new Error('No captions were returned for this video.');

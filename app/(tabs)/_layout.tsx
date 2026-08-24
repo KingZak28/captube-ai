@@ -1,10 +1,29 @@
-import { Tabs } from 'expo-router';
+import { useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { Tabs, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useLanguage } from '../../lib/language-context';
+import { useSubscription } from '../../hooks/useSubscription';
 import { Colors } from '../../constants/colors';
 
 export default function TabLayout() {
   const { t } = useLanguage();
+  const router = useRouter();
+  const { isPro, loading } = useSubscription();
+
+  useEffect(() => {
+    if (!loading && !isPro) {
+      router.replace('/(onboarding)/paywall');
+    }
+  }, [isPro, loading, router]);
+
+  if (loading || !isPro) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'white' }}>
+        <ActivityIndicator color={Colors.emerald[600]} />
+      </View>
+    );
+  }
 
   return (
     <Tabs

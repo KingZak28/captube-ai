@@ -36,6 +36,14 @@ export default function FeaturesScreen() {
     router.replace('/(onboarding)/paywall');
   };
 
+  const goNext = async () => {
+    if (page < pages.length - 1) {
+      scrollRef.current?.scrollTo({ x: width * (page + 1), animated: true });
+      return;
+    }
+    await goPaywall();
+  };
+
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const next = Math.round(e.nativeEvent.contentOffset.x / width);
     setPage(next);
@@ -72,8 +80,8 @@ export default function FeaturesScreen() {
         ))}
       </View>
 
-      <Pressable onPress={goPaywall} style={styles.cta}>
-        <Text style={styles.ctaText}>{page === pages.length - 1 ? t.continue : t.continue}</Text>
+      <Pressable onPress={goNext} style={styles.cta}>
+        <Text style={styles.ctaText}>{t.continue}</Text>
       </Pressable>
     </SafeAreaView>
   );

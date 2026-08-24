@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -80,6 +81,7 @@ export default function PaywallScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <Text style={styles.title}>{t.unlockTitle}</Text>
       <Text style={styles.subtitle}>{t.unlockSubtitle}</Text>
 
@@ -149,12 +151,14 @@ export default function PaywallScreen() {
       ) : null}
 
       <Text style={styles.legal}>{t.legalText}</Text>
+      </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: 'white', paddingHorizontal: 24, paddingTop: 24 },
+  safe: { flex: 1, backgroundColor: 'white' },
+  content: { paddingHorizontal: 24, paddingTop: 24, paddingBottom: 32 },
   title: { fontSize: 28, fontWeight: '800', color: Colors.slate[900], textAlign: 'center' },
   subtitle: { fontSize: 16, color: Colors.slate[500], textAlign: 'center', marginTop: 8, marginBottom: 24 },
   features: { marginBottom: 24 },
