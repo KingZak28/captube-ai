@@ -7,8 +7,9 @@ import {
   Text,
   View,
 } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 import YoutubePlayer, { YoutubeIframeRef } from 'react-native-youtube-iframe';
 import { useLanguage } from '../../lib/language-context';
 import { apiPost } from '../../lib/api';
@@ -20,6 +21,7 @@ import { Colors } from '../../constants/colors';
 
 export default function WatchScreen() {
   const { videoId } = useLocalSearchParams<{ videoId: string }>();
+  const router = useRouter();
   const { t } = useLanguage();
   const playerRef = useRef<YoutubeIframeRef>(null);
   const listRef = useRef<FlatList<Line>>(null);
@@ -113,6 +115,14 @@ export default function WatchScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
+      <View style={styles.header}>
+        <Pressable onPress={() => router.back()} hitSlop={12} style={styles.backBtn}>
+          <Ionicons name="chevron-back" size={24} color={Colors.slate[800]} />
+        </Pressable>
+        <Text style={styles.headerTitle} numberOfLines={1}>
+          {video.title}
+        </Text>
+      </View>
       <YoutubePlayer
         ref={playerRef}
         height={220}
@@ -196,6 +206,20 @@ export default function WatchScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: 'white' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+    paddingBottom: 8,
+  },
+  backBtn: { padding: 8 },
+  headerTitle: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: '700',
+    color: Colors.slate[900],
+    paddingRight: 16,
+  },
   hint: {
     textAlign: 'center',
     color: Colors.slate[500],

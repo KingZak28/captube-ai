@@ -28,6 +28,10 @@ export default function LoginScreen() {
   const [info, setInfo] = useState<string | null>(null);
 
   const handleSignIn = async () => {
+    if (!email.trim() || !password) {
+      setError(t.errorGeneric);
+      return;
+    }
     setBusy(true);
     setError(null);
     const { error: nextError } = await signIn(email.trim(), password);

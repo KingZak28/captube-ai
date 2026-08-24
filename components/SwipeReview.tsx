@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { Colors } from '../constants/colors';
 import { Card } from '../lib/types';
 import { calculateNextReview } from '../lib/srs';
@@ -72,14 +73,14 @@ export function SwipeReview({ cards, onComplete }: Props) {
       <View style={styles.card}>
         <Text style={styles.token}>{current.token}</Text>
         {showAnswer ? (
-          <View style={styles.answer}>
+          <Animated.View entering={FadeIn.duration(220)} style={styles.answer}>
             {current.meaning ? <Text style={styles.meaning}>{current.meaning}</Text> : null}
             {current.pronunciation ? (
               <Text style={styles.meta}>{current.pronunciation}</Text>
             ) : null}
             {current.root ? <Text style={styles.meta}>Root: {current.root}</Text> : null}
             {current.sentence ? <Text style={styles.sentence}>{current.sentence}</Text> : null}
-          </View>
+          </Animated.View>
         ) : (
           <Pressable onPress={() => setShowAnswer(true)} style={styles.showBtn}>
             <Text style={styles.showText}>{t.showAnswer}</Text>
@@ -88,7 +89,7 @@ export function SwipeReview({ cards, onComplete }: Props) {
       </View>
 
       {showAnswer ? (
-        <View style={styles.ratings}>
+        <Animated.View entering={FadeIn.duration(220)} style={styles.ratings}>
           <Pressable onPress={() => handleRating(1)} style={[styles.rate, { backgroundColor: Colors.red[500] }]}>
             <Text style={styles.rateText}>{t.again}</Text>
           </Pressable>
@@ -101,7 +102,7 @@ export function SwipeReview({ cards, onComplete }: Props) {
           <Pressable onPress={() => handleRating(4)} style={[styles.rate, { backgroundColor: Colors.emerald[600] }]}>
             <Text style={styles.rateText}>{t.easy}</Text>
           </Pressable>
-        </View>
+        </Animated.View>
       ) : null}
     </View>
   );

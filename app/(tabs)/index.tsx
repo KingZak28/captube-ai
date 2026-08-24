@@ -74,7 +74,10 @@ export default function HomeScreen() {
         {loading ? (
           <ActivityIndicator color={Colors.emerald[600]} />
         ) : continueVideos.length === 0 && videos.length === 0 ? (
-          <Text style={styles.empty}>{t.noVideosYet}</Text>
+          <Pressable onPress={() => router.push('/(tabs)/import')}>
+            <Text style={styles.empty}>{t.noVideosYet}</Text>
+            <Text style={styles.importLink}>{t.importTab}</Text>
+          </Pressable>
         ) : (
           (continueVideos.length ? continueVideos : videos.slice(0, 5)).map((video) => (
             <VideoCard
@@ -115,4 +118,5 @@ const styles = StyleSheet.create({
   reviewCtaText: { color: 'white', fontWeight: '700' },
   section: { fontSize: 18, fontWeight: '800', color: Colors.slate[900], marginBottom: 12 },
   empty: { color: Colors.slate[500], lineHeight: 22 },
+  importLink: { color: Colors.emerald[600], fontWeight: '700', marginTop: 8 },
 });
